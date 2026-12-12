@@ -10,6 +10,7 @@ Rules-Requires-Root: no
 Package: osmo-banc-scheduler
 Architecture: all
 Depends: ${misc:Depends}, bash, python3
+Recommends: osmo-gtk, operator-tool-launch
 Description: GSM bench module scheduler: starting, stopping and sequencing the modules of the bench
  A logical module of the GSM bench, taken out of osmo-operator. Its files are
  installed as they are into /opt/GSM/scheduler.

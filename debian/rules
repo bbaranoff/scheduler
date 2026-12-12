@@ -1,5 +1,6 @@
 #!/usr/bin/make -f
 # osmo-banc-scheduler: the tree of the module as is, into /opt/GSM/scheduler. Nothing to build.
+# Its launcher (osmo-launch.desktop) and its icon go to /usr/share/applications and the hicolor theme.
 DEST := debian/osmo-banc-scheduler/opt/GSM/scheduler
 
 %:
@@ -18,3 +19,6 @@ override_dh_fixperms:
 override_dh_auto_install:
 	install -d $(DEST)
 	tar --exclude=./debian --exclude=./dist --exclude=./.git --exclude=./.gitignore --exclude=./Makefile.deb -cf - . | tar -C $(DEST) -xf -
+	# the launcher and its icon (Icon=osmo-launch; the Exec lines run commands of /usr/bin)
+	install -D -m644 data/desktop/osmo-launch.desktop debian/osmo-banc-scheduler/usr/share/applications/osmo-launch.desktop
+	install -D -m644 data/osmo-launch.svg debian/osmo-banc-scheduler/usr/share/icons/hicolor/scalable/apps/osmo-launch.svg

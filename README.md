@@ -20,6 +20,14 @@ sudo apt install ./dist/osmo-banc-scheduler_*.deb
 From the [build](https://github.com/bbaranoff/build) module, for all the modules at once: `modules-install deb` (ready-made
 packages) or `modules-install source` (clones each module and builds its package here, as the PPA would).
 
+## The launcher
+
+The package also installs **`/usr/share/applications/osmo-launch.desktop`** (« Lancer le banc GSM ») and its icon
+**`/usr/share/icons/hicolor/scalable/apps/osmo-launch.svg`**, as osmo-operator's ISO had them in the dock. Every `Exec`
+runs a command of `/usr/bin`: `osmo-launch` (this module's `launch.sh`, package `operator-tool-launch`), `osmo-gtk-run`
+and `osmo-ms-pont` (package `osmo-gtk`); both are `Recommends` (a `Depends` would be circular: `operator-tool-launch`
+depends on this package). `TryExec=osmo-launch`: without the command the entry is hidden, never broken.
+
 ## State
 
 **First step of the split: the files, as they are, and their package.** Copied unchanged from osmo-operator at
@@ -36,7 +44,7 @@ To do: paths and dependencies on the other modules, real `Depends`, commands in 
 |---|---|
 | `LICENSE` | same path |
 | `README.md` | same path |
-| `data/desktop/osmo-launch.desktop` | same path |
+| `data/desktop/osmo-launch.desktop` | same path; runs the commands of `/usr/bin` (osmo-launch, osmo-gtk-run) |
 | `data/osmo-launch.svg` | same path |
 | `doc/README-usage.md` | same path |
 | `environment/README.md` | same path |
